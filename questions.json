@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "category": "Technology",
+    "question": "Which of the following is NOT a JavaScript framework or library?",
+    "options": ["React", "Django", "Vue", "Angular"],
+    "answer": 1,
+    "explanation": "Django is a high-level Python web framework, whereas React, Vue, and Angular are built on JavaScript/TypeScript."
+  },
+  {
+    "id": 2,
+    "category": "Science",
+    "question": "What is the approximate speed of light?",
+    "options": ["300,000 km/s", "150,000 km/s", "1,000,000 km/s", "30,000 km/s"],
+    "answer": 0,
+    "explanation": "Light travels at approximately 299,792 kilometers per second in a vacuum, which rounds to 300,000 km/s."
+  },
+  {
+    "id": 3,
+    "category": "Technology",
+    "question": "What does CSS stand for?",
+    "options": ["Creative Style Sheets", "Cascading Style Sheets", "Computer Style Sheets", "Colorful Style Sheets"],
+    "answer": 1,
+    "explanation": "CSS stands for Cascading Style Sheets. It describes how HTML elements are to be displayed on screen."
+  },
+  {
+    "id": 4,
+    "category": "Science",
+    "question": "Which planet in our solar system is known for its prominent ring system?",
+    "options": ["Mars", "Jupiter", "Saturn", "Neptune"],
+    "answer": 2,
+    "explanation": "While several outer planets have rings, Saturn has the largest and most extensive ring system in our solar system."
+  },
+  {
+    "id": 5,
+    "category": "Technology",
+    "question": "Which HTML5 element is used to display self-contained content like illustrations, diagrams, or photos?",
+    "options": ["<aside>", "<section>", "<figure>", "<details>"],
+    "answer": 2,
+    "explanation": "The <figure> element represents self-contained content, optionally with a caption (<figcaption>)."
+  },
+  {
+    "id": 6,
+    "category": "Science",
+    "question": "What is the main gas found in the air we breathe?",
+    "options": ["Oxygen", "Carbon Dioxide", "Nitrogen", "Hydrogen"],
+    "answer": 2,
+    "explanation": "Nitrogen makes up about 78% of the Earth's atmosphere, while oxygen makes up about 21%."
+  },
+  {
+    "id": 7,
+    "category": "Technology",
+    "question": "In Git, which command is used to record changes to the repository?",
+    "options": ["git push", "git commit", "git add", "git save"],
+    "answer": 1,
+    "explanation": "'git commit' records a snapshot of your staged changes in the local repository."
+  },
+  {
+    "id": 8,
+    "category": "Science",
+    "question": "What is the chemical symbol for Gold?",
+    "options": ["Go", "Gd", "Au", "Ag"],
+    "answer": 2,
+    "explanation": "The chemical symbol for Gold is Au, which comes from the Latin word for gold, 'aurum'."
+  },
+  {
+    "id": 9,
+    "category": "Technology",
+    "question": "What is the primary function of a DNS server?",
+    "options": ["To encrypt web traffic", "To translate domain names to IP addresses", "To host website files", "To block unauthorized access"],
+    "answer": 1,
+    "explanation": "A Domain Name System (DNS) server translates human-readable domain names (like google.com) into machine-readable IP addresses."
+  },
+  {
+    "id": 10,
+    "category": "Science",
+    "question": "Which organ is primarily responsible for pumping blood throughout the human body?",
+    "options": ["Lungs", "Brain", "Liver", "Heart"],
+    "answer": 3,
+    "explanation": "The heart is a muscular organ that pumps blood through the blood vessels of the circulatory system."
+  }
+]

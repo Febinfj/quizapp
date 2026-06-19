@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quiz App Challenge - A premium, interactive multiple choice quiz application. Test your knowledge in Technology and Science.">
+  <title>Brainiac - Quiz Challenge</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background Shapes -->
+  <div class="bg-shape shape-1"></div>
+  <div class="bg-shape shape-2"></div>
+  <div class="bg-shape shape-3"></div>
+
+  <main class="app-container">
+    <!-- START SCREEN -->
+    <section id="start-view" class="view-panel">
+      <div class="logo-container">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M9.09 9C9.32512 8.33167 9.78915 7.76811 10.4 7.39908C11.0108 7.03005 11.7289 6.88237 12.4275 6.98027C13.126 7.07818 13.7618 7.41589 14.2222 7.93512C14.6827 8.45434 14.9392 9.12215 14.95 9.82C14.95 11.22 12.85 11.92 12.85 11.92" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 17H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h1>Brainiac</h1>
+        <p class="tagline">Test your knowledge. Build your brainpower.</p>
+      </div>
+
+      <div class="card glass">
+        <form id="start-form" onsubmit="return false;">
+          <div class="input-group">
+            <label for="username-input">Enter Your Nickname</label>
+            <input type="text" id="username-input" placeholder="e.g., QuizMaster" required autocomplete="off">
+          </div>
+
+          <div class="input-group">
+            <label for="category-select">Select Category</label>
+            <select id="category-select">
+              <option value="all">All Categories</option>
+              <option value="Technology">Technology</option>
+              <option value="Science">Science</option>
+            </select>
+          </div>
+
+          <button type="submit" id="start-btn" class="btn primary-btn">
+            <span>Start Challenge</span>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="btn-icon">
+              <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- QUIZ SCREEN -->
+    <section id="quiz-view" class="view-panel hide">
+      <div class="quiz-header">
+        <div class="quiz-meta">
+          <span id="question-counter" class="badge">Question 1 of 10</span>
+          <span id="category-badge" class="badge accent">Technology</span>
+        </div>
+        <div class="timer-container" id="timer-box">
+          <svg class="timer-svg" viewBox="0 0 36 36">
+            <path class="timer-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            <path class="timer-progress" id="timer-progress-bar" stroke-dasharray="100, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+          </svg>
+          <span id="timer-text" class="timer-val">15</span>
+        </div>
+      </div>
+
+      <!-- Linear progress bar -->
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill" style="width: 10%;"></div>
+      </div>
+
+      <div class="card glass quiz-card">
+        <h2 id="question-text" class="question-title">Loading question...</h2>
+        <div id="options-container" class="options-grid">
+          <!-- Options will be dynamically rendered here -->
+        </div>
+      </div>
+
+      <!-- Immediate Answer Feedback Box -->
+      <div id="feedback-box" class="feedback-card glass hide">
+        <div class="feedback-header">
+          <span class="feedback-icon" id="feedback-icon"></span>
+          <h3 id="feedback-title">Correct!</h3>
+        </div>
+        <p id="explanation-text" class="explanation-content"></p>
+      </div>
+
+      <div class="quiz-footer">
+        <button id="submit-btn" class="btn primary-btn" disabled>
+          <span>Submit Answer</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="btn-icon">
+            <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button id="next-btn" class="btn primary-btn hide">
+          <span>Next Question</span>
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="btn-icon">
+            <path d="M5 12H19M19 12L12 5M19 12L12 19" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- RESULTS SCREEN -->
+    <section id="results-view" class="view-panel hide">
+      <div class="logo-container">
+        <h1>Challenge Completed!</h1>
+        <p class="tagline" id="completion-message">Great job, Player!</p>
+      </div>
+
+      <div class="results-layout">
+        <!-- Score Visualization Card -->
+        <div class="card glass score-card">
+          <div class="score-circle-container">
+            <svg class="score-circle-svg" viewBox="0 0 36 36">
+              <path class="score-circle-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+              <path class="score-circle-fill" id="score-circle-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+            </svg>
+            <div class="score-text">
+              <span id="final-score" class="score-value">0</span>
+              <span id="final-percentage" class="score-percentage">0%</span>
+            </div>
+          </div>
+          
+          <div class="stats-grid">
+            <div class="stat-item">
+              <span class="stat-val correct" id="stats-correct">0</span>
+              <span class="stat-lbl">Correct</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val incorrect" id="stats-incorrect">0</span>
+              <span class="stat-lbl">Incorrect</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val accuracy" id="stats-accuracy">0%</span>
+              <span class="stat-lbl">Accuracy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Review List -->
+        <div class="card glass review-card">
+          <h3>Question Review & Answers</h3>
+          <div id="review-list" class="review-list">
+            <!-- Review items will be dynamically rendered here -->
+          </div>
+        </div>
+      </div>
+
+      <div class="results-footer">
+        <button id="restart-btn" class="btn secondary-btn">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="btn-icon left">
+            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l.73-.73" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>Try Again</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- App Script -->
+  <script src="app.js?v=2"></script>
+  <!-- CSS Stylesheet link -->
+  <link rel="stylesheet" href="style.css?v=2">
+</body>
+</html>
